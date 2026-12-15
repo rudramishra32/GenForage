@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geldium | Fairness review</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='glass.css') }}"></head>
+<body>
+<div class="liquid" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+<nav class="topbar navbar navbar-dark"><div class="container-fluid px-3 px-lg-4">
+<a class="navbar-brand d-flex align-items-center gap-2 m-0" href="/"><span class="brand-mark">G</span><span class="brand-name">GELDIUM</span></a>
+<span class="topnav"><a href="/">Home</a><a href="/predict">Dashboard</a><a href="/fairness">Fairness</a></span></div></nav>
+<main class="container py-4">
+<h1 class="h2 mb-2">Fairness review</h1>
+<p class="subtle mb-4" style="max-width:44rem">How often the model flags customers in each group on the 100-customer test set. A ratio under 0.8 compared with the largest group deserves review. Every group here is small, so treat these numbers as signals, not proof.</p>
+{% for feature, rows in groups.items() %}
+<section class="panel p-4 mb-4">
+<h2 class="h5 mb-3">{{ feature|title }}</h2>
+<div style="overflow-x:auto"><table class="tbl">
+<thead><tr><th>Group</th><th>Customers</th><th>Actually delinquent</th><th>Flagged</th><th>Ratio vs largest group</th><th></th></tr></thead>
+<tbody>{% for r in rows %}
+<tr><td>{{ r.group }}</td><td>{{ r.n }}</td><td>{{ '%.0f'|format(r.actual_delinquency_rate|float*100) }}%</td><td>{{ '%.0f'|format(r.selection_rate|float*100) }}%</td>
+<td>{{ '%.2f'|format(r.disparate_impact_vs_ref|float) }} {% if r.disparate_impact_vs_ref|float < 0.8 %}<span class="pill warn">review</span>{% endif %}</td>
+<td>{% if r.small_sample_flag == 'True' %}<span class="pill">small sample</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+</section>{% endfor %}
+<p class="footer-note text-center small">Demonstration only. Not for real credit decisions.</p>
+</main></body></html>

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+flask_output.log
+
+# Backup files
+*.bak
+*.backup
+
+# Model artifacts and data (optional - uncomment to track)
+# *.joblib
+# *.xlsx
+
+# Archives
+project_archive/

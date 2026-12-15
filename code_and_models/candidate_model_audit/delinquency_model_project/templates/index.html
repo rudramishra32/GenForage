@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102b46">
+    <title>Geldium | Delinquency Review</title>
+    <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet">
+    <style>
+        :root {
+            --geldium-navy: #102b46;
+            --geldium-navy-soft: #183c5c;
+            --geldium-teal: #0d8588;
+            --geldium-teal-dark: #096c70;
+            --geldium-bg: #f3f6f9;
+            --geldium-muted: #617386;
+            --geldium-line: #e1e8ef;
+        }
+
+        body {
+            background: var(--geldium-bg);
+            color: #203246;
+            font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        .topbar {
+            min-height: 72px;
+            background: var(--geldium-navy);
+            box-shadow: 0 4px 18px rgba(16, 43, 70, .12);
+        }
+
+        .brand-mark {
+            display: inline-grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--geldium-teal);
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .brand-name { color: #fff; font-weight: 750; letter-spacing: .08em; }
+        .topbar-caption { color: #bfd0df; font-size: .9rem; }
+
+        .page-shell { max-width: 1280px; }
+
+        .eyebrow {
+            color: var(--geldium-teal-dark);
+            font-size: .74rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .page-title { color: var(--geldium-navy); font-weight: 750; letter-spacing: -.035em; }
+        .subtle { color: var(--geldium-muted); }
+
+        .panel {
+            border: 1px solid var(--geldium-line);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 12px 32px rgba(26, 52, 77, .055);
+        }
+
+        .panel-heading { color: var(--geldium-navy); font-weight: 700; }
+        .section-icon {
+            display: inline-grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border-radius: 10px;
+            background: #e8f5f4;
+            color: var(--geldium-teal-dark);
+            font-size: .82rem;
+            font-weight: 800;
+        }
+
+        .form-label { color: #31465a; font-size: .86rem; font-weight: 650; }
+        .form-control, .form-select {
+            min-height: 45px;
+            border-color: #d8e1e9;
+            border-radius: 10px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--geldium-teal);
+            box-shadow: 0 0 0 .2rem rgba(13, 133, 136, .14);
+        }
+
+        .btn-geldium {
+            min-height: 48px;
+            border: 0;
+            border-radius: 11px;
+            background: var(--geldium-teal);
+            color: #fff;
+            font-weight: 700;
+        }
+        .btn-geldium:hover, .btn-geldium:focus { background: var(--geldium-teal-dark); color: #fff; }
+
+        .side-card {
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 18px;
+            background: linear-gradient(155deg, var(--geldium-navy), var(--geldium-navy-soft));
+            color: #fff;
+        }
+        .side-card .muted-light { color: #c2d1df; }
+        .side-rule { border-color: rgba(255,255,255,.15); }
+
+        .result-card { border-left: 5px solid var(--geldium-teal); }
+        .result-card.is-flagged { border-left-color: #d18b20; }
+        .result-score { color: var(--geldium-navy); font-size: clamp(2rem, 5vw, 3rem); font-weight: 780; line-height: 1; }
+        .progress { height: 9px; border-radius: 99px; background: #e9eef2; }
+        .progress-bar { background: var(--geldium-teal); }
+        .result-card.is-flagged .progress-bar { background: #d18b20; }
+
+        .alert-danger { border-radius: 12px; }
+        .footer-note { color: #687b8d; font-size: .79rem; }
+
+        @media (max-width: 767.98px) {
+            .topbar-caption { display: none; }
+            .panel, .side-card { border-radius: 15px; }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='glass.css') }}">
+</head>
+<body>
+<div class="liquid" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+<nav class="topbar navbar navbar-dark">
+    <div class="container-fluid page-shell px-3 px-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="/" aria-label="Geldium home">
+            <span class="brand-mark" aria-hidden="true">G</span>
+            <span class="brand-name">GELDIUM</span>
+        </a>
+        <span class="topnav"><a href="/">Home</a><a href="/predict">Dashboard</a><a href="/fairness">Fairness</a></span>
+    </div>
+</nav>
+
+<main class="container-fluid page-shell px-3 px-lg-4 py-4 py-lg-5">
+    <div class="mb-4">
+        <div class="eyebrow mb-2">Collections workspace</div>
+        <h1 class="page-title h2 mb-2">Customer risk estimate</h1>
+        <p class="subtle mb-0">Enter the customer details to view the Logistic Regression model's estimate.</p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <section class="col-lg-8" aria-labelledby="customer-details-title">
+            <div class="panel p-3 p-md-4 p-xl-5">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="section-icon" aria-hidden="true">01</span>
+                    <div>
+                        <h2 id="customer-details-title" class="panel-heading h5 mb-1">Customer details</h2>
+                        <p class="small subtle mb-0">Fields can be left blank; the model pipeline handles missing values.</p>
+                    </div>
+                </div>
+
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    <strong>Unable to create an estimate.</strong><br>{{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST" action="/predict" autocomplete="off">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="Age">Age</label>
+                            <input class="form-control" type="number" name="Age" id="Age" min="0" max="120" step="1" placeholder="e.g. 42" value="{{ request.form.get('Age', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Income">Annual income</label>
+                            <input class="form-control" type="number" name="Income" id="Income" min="0" step="any" placeholder="e.g. 65000" value="{{ request.form.get('Income', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Credit_Score">Credit score</label>
+                            <input class="form-control" type="number" name="Credit_Score" id="Credit_Score" min="300" max="850" step="1" placeholder="300 to 850" value="{{ request.form.get('Credit_Score', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Credit_Utilization">Credit utilization <span class="text-secondary fw-normal">(0 to 1)</span></label>
+                            <input class="form-control" type="number" name="Credit_Utilization" id="Credit_Utilization" min="0" max="1" step="0.01" placeholder="e.g. 0.35" value="{{ request.form.get('Credit_Utilization', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Loan_Balance">Loan balance</label>
+                            <input class="form-control" type="number" name="Loan_Balance" id="Loan_Balance" min="0" step="any" placeholder="e.g. 12000" value="{{ request.form.get('Loan_Balance', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Debt_to_Income_Ratio">Debt-to-income ratio</label>
+                            <input class="form-control" type="number" name="Debt_to_Income_Ratio" id="Debt_to_Income_Ratio" min="0" step="0.01" placeholder="e.g. 0.25" value="{{ request.form.get('Debt_to_Income_Ratio', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Account_Tenure">Account tenure <span class="text-secondary fw-normal">(months)</span></label>
+                            <input class="form-control" type="number" name="Account_Tenure" id="Account_Tenure" min="0" step="1" placeholder="e.g. 24" value="{{ request.form.get('Account_Tenure', '') }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Employment_Status">Employment status</label>
+                            <select class="form-select" name="Employment_Status" id="Employment_Status">
+                                <option value="" {{ 'selected' if not request.form.get('Employment_Status') else '' }}>Choose employment status</option>
+                                {% for option in categories['Employment_Status'] %}
+                                <option value="{{ option }}" {{ 'selected' if request.form.get('Employment_Status') == option else '' }}>{{ option }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Credit_Card_Type">Credit card type</label>
+                            <select class="form-select" name="Credit_Card_Type" id="Credit_Card_Type">
+                                <option value="" {{ 'selected' if not request.form.get('Credit_Card_Type') else '' }}>Choose card type</option>
+                                {% for option in categories['Credit_Card_Type'] %}
+                                <option value="{{ option }}" {{ 'selected' if request.form.get('Credit_Card_Type') == option else '' }}>{{ option }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="Location">Location</label>
+                            <select class="form-select" name="Location" id="Location">
+                                <option value="" {{ 'selected' if not request.form.get('Location') else '' }}>Choose supported city</option>
+                                {% for option in categories['Location'] %}
+                                <option value="{{ option }}" {{ 'selected' if request.form.get('Location') == option else '' }}>{{ option }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">The model accepts these five city categories. GPS auto-fill needs a location lookup service.</div>
+                        </div>
+                    </div>
+                    <div class="d-grid d-sm-flex justify-content-sm-end mt-4">
+                        <button class="btn btn-geldium px-4" type="submit">Generate estimate</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <aside class="col-lg-4" aria-label="Model information and result">
+            {% if result %}
+            <section class="panel result-card {{ 'is-flagged' if result.delinquent else '' }} p-4 mb-4" aria-live="polite">
+                <div class="eyebrow mb-2">Model output</div>
+                <h2 class="panel-heading h5 mb-3">{{ 'Review threshold reached' if result.delinquent else 'Below review threshold' }}</h2>
+                <div class="result-score mb-2">{{ '%.1f'|format(result.probability * 100) }}<span class="fs-5">%</span></div>
+                <p class="subtle small mb-3">Estimated delinquency probability</p>
+                <div class="progress mb-2 position-relative" role="progressbar" aria-label="Estimated delinquency probability" aria-valuenow="{{ (result.probability * 100)|round|int }}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: {{ (result.probability * 100)|round(1) }}%"></div>
+                    <div class="cutoff" title="Review cutoff" style="left: {{ (result.threshold * 100)|round(1) }}%"></div>
+                </div>
+                <div class="d-flex justify-content-between small subtle">
+                    <span>Review cutoff</span><strong>{{ '%.2f'|format(result.threshold) }}</strong>
+                </div>
+                {% if result.drivers %}
+                <hr>
+                <h3 class="h6 mb-3">What pushed this score</h3>
+                {% for d in result.drivers %}
+                <div class="driver {{ 'up' if d.up else 'down' }}"><span>{{ d.label }}</span><span class="bar"><i style="width: {{ d.width }}%"></i></span><span class="small subtle">{{ 'raises' if d.up else 'lowers' }}</span></div>
+                {% endfor %}
+                {% endif %}
+                <hr>
+                <p class="small mb-0">This score is an estimate, not a confirmed outcome. Check the customer record and follow normal review procedures.</p>
+            </section>
+            {% else %}
+            <section class="panel p-4 mb-4">
+                <div class="eyebrow mb-2">Prediction result</div>
+                <h2 class="panel-heading h5">Your result will appear here</h2>
+                <p class="subtle small mb-0">Submit the form to calculate a probability using the saved model.</p>
+            </section>
+            {% endif %}
+
+            <section class="side-card p-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="section-icon" aria-hidden="true">LR</span>
+                    <h2 class="h6 mb-0 fw-bold">About this model</h2>
+                </div>
+                <p class="muted-light small">Geldium uses Logistic Regression to estimate delinquency probability from the entered account details.</p>
+                <hr class="side-rule">
+                <div class="d-flex justify-content-between small mb-2"><span class="muted-light">Algorithm</span><strong>Logistic Regression</strong></div>
+                <div class="d-flex justify-content-between small"><span class="muted-light">Decision cutoff</span><strong>Model selected</strong></div>
+            </section>
+        </aside>
+    </div>
+
+    <div class="footer-note text-center mt-4 px-2">
+        Demonstration only. This model has weak test performance and is not suitable for real credit or collections decisions.
+    </div>
+</main>
+</body>
+</html>

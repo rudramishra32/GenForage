@@ -1,0 +1,174 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 7868 >>
+stream
+0.071 0.188 0.290 rg 0.071 0.188 0.290 RG 1 w 0 717 612 75 re f
+1.000 1.000 1.000 rg BT /F2 20 Tf 1 0 0 1 44.00 757.00 Tm (Geldium: Delinquency Risk Summary) Tj ET
+0.890 0.930 0.960 rg BT /F1 9 Tf 1 0 0 1 44.00 738.00 Tm (A plain-language brief for the Head of Collections) Tj ET
+0.145 0.216 0.275 rg BT /F2 8 Tf 1 0 0 1 44.00 701.00 Tm (Prepared for: Head of Collections) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.4 Tf 1 0 0 1 365.00 701.00 Tm (Prepared by: Geldium project team | December 2026) Tj ET
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 44.00 680.00 Tm (1. Executive Summary) Tj ET
+0.031 0.494 0.514 RG 1.25 w 44 675 m 568 675 l S
+0.145 0.216 0.275 rg BT /F1 9 Tf 1 0 0 1 44.00 662.00 Tm (We reviewed 500 customer records. Eighty \(16%\) were marked delinquent. The Logistic Regression model found 4 of the 16) Tj ET
+0.145 0.216 0.275 rg BT /F1 9 Tf 1 0 0 1 44.00 650.12 Tm (delinquent customers in its test group. Its results are weak, so use these findings for review and learning - not) Tj ET
+0.145 0.216 0.275 rg BT /F1 9 Tf 1 0 0 1 44.00 638.24 Tm (customer decisions.) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.6 w 44.0 589.36 100.0 36 re B
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 44.0 621.36 100.0 3 re f
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 81.00 607.36 Tm (61%) Tj ET
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 48.00 595.36 Tm (Accuracy) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.6 w 150.0 589.36 100.0 36 re B
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 150.0 621.36 100.0 3 re f
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 187.00 607.36 Tm (12.9%) Tj ET
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 154.00 595.36 Tm (Precision) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.6 w 256.0 589.36 100.0 36 re B
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 256.0 621.36 100.0 3 re f
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 293.00 607.36 Tm (25%) Tj ET
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 260.00 595.36 Tm (Recall) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.6 w 362.0 589.36 100.0 36 re B
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 362.0 621.36 100.0 3 re f
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 399.00 607.36 Tm (0.17) Tj ET
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 366.00 595.36 Tm (F1 score) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.6 w 468.0 589.36 100.0 36 re B
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 468.0 621.36 100.0 3 re f
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 505.00 607.36 Tm (0.375) Tj ET
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 472.00 595.36 Tm (ROC-AUC) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.4 Tf 1 0 0 1 44.00 576.36 Tm (In simple terms: About 13 out of every 100 customers flagged were delinquent. The model found 4 of 16 delinquent customers. Its) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.4 Tf 1 0 0 1 44.00 565.86 Tm (ROC-AUC is below 0.50, meaning its ranking was worse than chance on this test. It is not ready to guide collections outreach.) Tj ET
+0.071 0.188 0.290 rg BT /F2 8.5 Tf 1 0 0 1 44.00 553.36 Tm (Test decisions at the 0.54 review cutoff) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.55 w 44.0 522.36 126.5 25 re B
+0.071 0.188 0.290 rg BT /F2 10 Tf 1 0 0 1 51.00 530.36 Tm (4) Tj ET
+0.145 0.216 0.275 rg BT /F1 6.8 Tf 1 0 0 1 69.00 530.36 Tm (Correctly flagged) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.55 w 176.5 522.36 126.5 25 re B
+0.071 0.188 0.290 rg BT /F2 10 Tf 1 0 0 1 183.50 530.36 Tm (27) Tj ET
+0.145 0.216 0.275 rg BT /F1 6.8 Tf 1 0 0 1 201.50 530.36 Tm (False alarms) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.55 w 309.0 522.36 126.5 25 re B
+0.071 0.188 0.290 rg BT /F2 10 Tf 1 0 0 1 316.00 530.36 Tm (57) Tj ET
+0.145 0.216 0.275 rg BT /F1 6.8 Tf 1 0 0 1 334.00 530.36 Tm (Correctly not flagged) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.55 w 441.5 522.36 126.5 25 re B
+0.071 0.188 0.290 rg BT /F2 10 Tf 1 0 0 1 448.50 530.36 Tm (12) Tj ET
+0.145 0.216 0.275 rg BT /F1 6.8 Tf 1 0 0 1 466.50 530.36 Tm (Missed delinquent) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.2 Tf 1 0 0 1 44.00 509.36 Tm (For context, predicting every customer as non-delinquent would give 84% accuracy on this test. The model's 61% accuracy is lower.) Tj ET
+0.071 0.188 0.290 rg BT /F2 10 Tf 1 0 0 1 44.00 496.66 Tm (Customer groups with higher observed delinquency) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.5 Tf 1 0 0 1 44.00 481.66 Tm (These are patterns in this dataset. They do not prove a customer will become delinquent.) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.7 Tf 1 0 0 1 44.00 468.66 Tm (Age 50-59) Tj ET
+0.933 0.961 0.969 rg 0.933 0.961 0.969 RG 1 w 191 466.66 245 8 re f
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 191 466.66 233.24 8 re f
+0.071 0.188 0.290 rg BT /F2 7.5 Tf 1 0 0 1 444.00 468.66 Tm (23.8% \(24/101\)) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.7 Tf 1 0 0 1 44.00 453.66 Tm (High debt + high card use) Tj ET
+0.933 0.961 0.969 rg 0.933 0.961 0.969 RG 1 w 191 451.66 245 8 re f
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 191 451.66 226.38 8 re f
+0.071 0.188 0.290 rg BT /F2 7.5 Tf 1 0 0 1 444.00 453.66 Tm (23.1% \(6/26\)) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.7 Tf 1 0 0 1 44.00 438.66 Tm (Business card) Tj ET
+0.933 0.961 0.969 rg 0.933 0.961 0.969 RG 1 w 191 436.66 245 8 re f
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 191 436.66 208.74 8 re f
+0.071 0.188 0.290 rg BT /F2 7.5 Tf 1 0 0 1 444.00 438.66 Tm (21.3% \(23/108\)) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.7 Tf 1 0 0 1 44.00 423.66 Tm (Account age <= 2 years) Tj ET
+0.933 0.961 0.969 rg 0.933 0.961 0.969 RG 1 w 191 421.66 245 8 re f
+0.031 0.494 0.514 rg 0.031 0.494 0.514 RG 1 w 191 421.66 203.84 8 re f
+0.071 0.188 0.290 rg BT /F2 7.5 Tf 1 0 0 1 444.00 423.66 Tm (20.8% \(16/77\)) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.3 Tf 1 0 0 1 44.00 407.66 Tm (Age is not a model input and should not be used to choose customers for outreach. The high-debt and high-use group is small.) Tj ET
+0.071 0.188 0.290 rg BT /F2 10 Tf 1 0 0 1 44.00 395.66 Tm (Top 3 risk factors in the report) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.7 Tf 1 0 0 1 53.00 382.66 Tm (1. Business card type: 21.3% delinquent, compared with 14.5% for other card types.) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.7 Tf 1 0 0 1 53.00 373.46 Tm (2. Debt compared with income: above 20% - 17.2%; at or below 20% - 9.8%.) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.7 Tf 1 0 0 1 53.00 364.26 Tm (3. Credit use: above 30% - 16.8%; at or below 30% - 12.0%.) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.4 Tf 1 0 0 1 44.00 354.06 Tm (The model uses card type, debt-to-income, and credit use among its inputs. These are associations, not causes. Card type may also reflect other) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.4 Tf 1 0 0 1 44.00 345.06 Tm (customer differences.) Tj ET
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 44.00 332.06 Tm (2. SMART Recommendation) Tj ET
+0.031 0.494 0.514 RG 1.25 w 44 327.06000000000006 m 568 327.06000000000006 l S
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.7 w 44 239.06000000000006 524 72 re B
+0.722 0.431 0.000 rg 0.722 0.431 0.000 RG 1 w 44 239.06000000000006 4 72 re f
+0.071 0.188 0.290 rg BT /F2 9 Tf 1 0 0 1 55.00 297.06 Tm (Check the data before using the model for outreach.) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.5 Tf 1 0 0 1 55.00 283.06 Tm (Within 90 days, the Data and Collections teams should review all 500 records, confirm when payment-history fields were recorded, and) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.5 Tf 1 0 0 1 55.00 273.86 Tm (reconcile or clearly flag the 428 records where total missed payments do not match the monthly history. Then rerun the model on a new) Tj ET
+0.145 0.216 0.275 rg BT /F1 7.5 Tf 1 0 0 1 55.00 264.66 Tm (held-out sample and review results by customer group.) Tj ET
+0.839 0.882 0.902 RG 0.65 w 44 35 m 568 35 l S
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 44.00 22.00 Tm (Geldium | Internal project discussion) Tj ET
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 515.00 22.00 Tm (Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5534 >>
+stream
+0.071 0.188 0.290 rg 0.071 0.188 0.290 RG 1 w 0 717 612 75 re f
+1.000 1.000 1.000 rg BT /F2 20 Tf 1 0 0 1 44.00 757.00 Tm (Recommended next steps) Tj ET
+0.890 0.930 0.960 rg BT /F1 9 Tf 1 0 0 1 44.00 738.00 Tm (Build confidence in the data before acting on model scores) Tj ET
+0.031 0.494 0.514 rg BT /F2 8.5 Tf 1 0 0 1 44.00 697.00 Tm (Specific:) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.5 Tf 1 0 0 1 111.00 697.00 Tm (Review payment-history timing and mismatches across the 500 records.) Tj ET
+0.031 0.494 0.514 rg BT /F2 8.5 Tf 1 0 0 1 44.00 684.50 Tm (Measurable:) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.5 Tf 1 0 0 1 111.00 684.50 Tm (Record a verified status for each mismatch and list any unresolved cases.) Tj ET
+0.031 0.494 0.514 rg BT /F2 8.5 Tf 1 0 0 1 44.00 672.00 Tm (Achievable:) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.5 Tf 1 0 0 1 111.00 672.00 Tm (Start with the existing workbook and data owners.) Tj ET
+0.031 0.494 0.514 rg BT /F2 8.5 Tf 1 0 0 1 44.00 659.50 Tm (Relevant:) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.5 Tf 1 0 0 1 111.00 659.50 Tm (Better inputs can prevent misleading scores and unnecessary contact.) Tj ET
+0.031 0.494 0.514 rg BT /F2 8.5 Tf 1 0 0 1 44.00 647.00 Tm (Time-bound:) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.5 Tf 1 0 0 1 111.00 647.00 Tm (Complete the review within 90 days.) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.5 Tf 1 0 0 1 44.00 631.50 Tm (Why this comes first: The model's test F1 is 0.17 and ROC-AUC is 0.375. Using its scores now could create many false alarms.) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.5 Tf 1 0 0 1 44.00 620.50 Tm (This small dataset also cannot show that model-led outreach improves collections results.) Tj ET
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 44.00 605.50 Tm (3. Ethical and Responsible AI) Tj ET
+0.031 0.494 0.514 RG 1.25 w 44 600.5 m 568 600.5 l S
+0.071 0.188 0.290 rg BT /F2 9.5 Tf 1 0 0 1 44.00 587.50 Tm (Risk 1: Different flag rates by card type) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 573.50 Tm (In the test group, the model flagged 80% of Business card holders, about 7% of Gold card holders, and none of the Standard card) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 563.00 Tm (holders. The groups are small, so these rates may change with more data. This is a reason to investigate, not proof of unfair) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 552.50 Tm (treatment.) Tj ET
+0.145 0.216 0.275 rg BT /F2 8.2 Tf 1 0 0 1 44.00 540.00 Tm (Mitigation: Do not use card type alone to select customers. Compare results with and without it, check false alarms and missed) Tj ET
+0.145 0.216 0.275 rg BT /F2 8.2 Tf 1 0 0 1 44.00 529.50 Tm (cases by group, and repeat the review with more data.) Tj ET
+0.071 0.188 0.290 rg BT /F2 9.5 Tf 1 0 0 1 44.00 515.00 Tm (Risk 2: Personal traits can affect outcomes) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 501.00 Tm (Age and location can be linked to customer circumstances. They are not inputs to the main model, but group results should still be) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 490.50 Tm (checked for uneven errors.) Tj ET
+0.145 0.216 0.275 rg BT /F2 8.2 Tf 1 0 0 1 44.00 478.00 Tm (Mitigation: Do not use age or location to choose who receives outreach. Review group error rates, show small group counts, and) Tj ET
+0.145 0.216 0.275 rg BT /F2 8.2 Tf 1 0 0 1 44.00 467.50 Tm (have a person check any proposed action.) Tj ET
+0.071 0.188 0.290 rg BT /F2 9.5 Tf 1 0 0 1 44.00 453.00 Tm (What a model score means) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 439.00 Tm (The model gives each record a score from 0 to 1. In this version, scores of 0.54 or higher are marked for review. A score is an) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 428.50 Tm (estimate, not a fact or a reason by itself to contact or penalize someone. Staff should check the record and use supportive,) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.2 Tf 1 0 0 1 44.00 418.00 Tm (consistent treatment.) Tj ET
+0.933 0.961 0.969 rg 0.839 0.882 0.902 RG 0.6 w 44 371.5 524 31 re B
+0.071 0.188 0.290 rg BT /F2 8 Tf 1 0 0 1 52.00 390.50 Tm (Responsible use: Explain the score and its limits; check errors across groups; keep a person responsible for every customer) Tj ET
+0.071 0.188 0.290 rg BT /F2 8 Tf 1 0 0 1 52.00 380.50 Tm (action.) Tj ET
+0.071 0.188 0.290 rg BT /F2 13 Tf 1 0 0 1 44.00 358.50 Tm (4. Conclusion) Tj ET
+0.031 0.494 0.514 RG 1.25 w 44 353.5 m 568 353.5 l S
+0.145 0.216 0.275 rg BT /F1 8.4 Tf 1 0 0 1 44.00 340.50 Tm (Some groups have higher observed delinquency, but the model's test results are weak and fairness differences need review.) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.4 Tf 1 0 0 1 44.00 329.50 Tm (Geldium should verify payment records, collect more reliable history, and test the model again. Until then, use it for learning) Tj ET
+0.145 0.216 0.275 rg BT /F1 8.4 Tf 1 0 0 1 44.00 318.50 Tm (and discussion only - not to decide who receives collections action.) Tj ET
+1.000 0.970 0.910 rg 0.930 0.840 0.650 RG 0.7 w 44 64 524 41 re B
+0.722 0.431 0.000 rg BT /F2 8 Tf 1 0 0 1 52.00 91.00 Tm (Important: This report uses a small dataset and one test sample. Results may change with new data. The model is not ready for) Tj ET
+0.722 0.431 0.000 rg BT /F2 8 Tf 1 0 0 1 52.00 81.00 Tm (live credit or collections decisions.) Tj ET
+0.839 0.882 0.902 RG 0.65 w 44 35 m 568 35 l S
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 44.00 22.00 Tm (Geldium | Internal project discussion) Tj ET
+0.145 0.216 0.275 rg BT /F1 7 Tf 1 0 0 1 515.00 22.00 Tm (Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000008192 00000 n 
+0000008328 00000 n 
+0000013914 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+14050
+%%EOF
