@@ -1,0 +1,7 @@
+check,count,action
+Rows retained,500,All source rows retained
+Original positive labels retained,80,No outcome labels edited
+Employment category aliases normalized,245,EMP/employed -> Employed; retired -> Retired
+Payment-count mismatch,428,"Original count retained, monthly count computed separately; window unverified"
+Over-limit utilization,4,"Flagged, not silently clipped"
+Source rows with missing core values,64,Kept missing; imputed inside training folds only

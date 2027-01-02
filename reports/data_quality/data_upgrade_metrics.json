@@ -1,0 +1,79 @@
+{
+  "source_sha256": "4852790209f6f3c215104e9a5bb685de59a07b5d62430ea35388c49576d32027",
+  "source_rows": 500,
+  "source_positives": 80,
+  "original_workbook_retrospective_augmentation_mean": {
+    "class_weight_balanced": {
+      "f1": 0.26833887087243385,
+      "precision": 0.15671522557393844,
+      "recall": 0.9333333333333332,
+      "accuracy": 0.18600000000000003,
+      "roc_auc": 0.4834424603174603,
+      "average_precision": 0.166707192445293,
+      "flag_rate": 0.9526666666666667
+    },
+    "synthetic_minority_train_only": {
+      "f1": 0.2695084208476773,
+      "precision": 0.15774380385923117,
+      "recall": 0.9249999999999999,
+      "accuracy": 0.19733333333333333,
+      "roc_auc": 0.48931547619047616,
+      "average_precision": 0.16608237103930035,
+      "flag_rate": 0.9386666666666666
+    },
+    "unweighted": {
+      "f1": 0.2670098422933734,
+      "precision": 0.15677555523160297,
+      "recall": 0.9,
+      "accuracy": 0.20933333333333334,
+      "roc_auc": 0.48324404761904766,
+      "average_precision": 0.1645845699609607,
+      "flag_rate": 0.9186666666666667
+    }
+  },
+  "synthetic_benchmark": {
+    "label": "SYNTHETIC BENCHMARK ONLY \u2014 not original data performance",
+    "train_rows": 3000,
+    "validation_rows": 1000,
+    "test_rows": 1000,
+    "train_positives": 600,
+    "validation_positives": 193,
+    "test_positives": 207,
+    "threshold": 0.16299833989111975,
+    "validation_constraints_met": true,
+    "test": {
+      "n": 1000,
+      "positives": 207,
+      "precision": 0.38046272493573263,
+      "recall": 0.714975845410628,
+      "f1": 0.4966442953020134,
+      "accuracy": 0.7,
+      "roc_auc": 0.7687312291731395,
+      "average_precision": 0.5147344469828832,
+      "brier": 0.13442370665276088,
+      "tn": 552,
+      "fp": 241,
+      "fn": 59,
+      "tp": 148,
+      "flag_rate": 0.389
+    },
+    "all_positive_baseline": {
+      "n": 1000,
+      "positives": 207,
+      "precision": 0.207,
+      "recall": 1.0,
+      "f1": 0.34299917149958575,
+      "accuracy": 0.207,
+      "roc_auc": 0.5,
+      "average_precision": 0.207,
+      "brier": 0.793,
+      "tn": 0,
+      "fp": 793,
+      "fn": 0,
+      "tp": 207,
+      "flag_rate": 1.0
+    }
+  },
+  "synthetic_rows": 5000,
+  "note": "Source test folds contain original rows only. Synthetic sandbox is separate and not evidence of real-world performance."
+}

@@ -39,3 +39,5 @@ flask_output.log
 project_archive/
 # V2 fitted artifact: regenerate locally; only trust artifacts you generated.
 reports/v2/model.joblib
+reports/data_quality/GenForage_Cleaned_Source.xlsx
+reports/data_quality/GenForage_SYNTHETIC_Practice.xlsx

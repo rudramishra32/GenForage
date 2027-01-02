@@ -25,6 +25,10 @@ The v2 ranking assessment is close to chance; its score threshold flags approxim
 4. Choose a threshold using inner out-of-fold scores, evaluate on five outer folds, and repeat with three fixed seeds. No outer labels enter tuning.
 5. Report precision, recall, F1, ROC-AUC, average precision, confusion matrices, subgroup error rates and limitations. A local dashboard displays results and one fictional example.
 
+## Data-quality and synthetic-data experiment (Forage Tasks 1–2)
+
+[Read the experiment](reports/data_quality/README.md). Run `python -m genforage_v2.data_upgrade` to generate a separately cleaned source workbook (original labels intact), test training-only synthetic augmentation, and create a clearly marked 5,000-account synthetic practice benchmark. Original-data F1 with augmentation is 0.2695 (below baseline); synthetic-only F1 is 0.4966 and **must not be represented as original-data performance**.
+
 ## Run
 
 From the repository root:
