@@ -1,0 +1,6 @@
+data/
+reports/**/*.xlsx
+reports/**/*.joblib
+reports/**/*.md
+tests_v2/
+.git/

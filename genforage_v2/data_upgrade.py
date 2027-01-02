@@ -194,6 +194,18 @@ def synthetic_benchmark(df):
         test=metrics(te[TARGET],scores,labels),all_positive_baseline=base)
 
 
+def export_synthetic_model(df, result):
+    """Export the exact trained synthetic LR and preprocessing as safe JSON."""
+    tr=df[df.Split.eq('train')]
+    model=pipeline(C=1.,class_weight=None).fit(tr[SYN_FEATURES],tr[TARGET])
+    imp=model.named_steps['impute'];scale=model.named_steps['scale'];clf=model.named_steps['classifier']
+    return {'origin':'SYNTHETIC_SIMULATION_ONLY','feature_names':SYN_FEATURES,
+            'medians':imp.statistics_.tolist(),'missing_indicator_indices':imp.indicator_.features_.tolist(),
+            'means':scale.mean_.tolist(),'scales':scale.scale_.tolist(),'weights':clf.coef_[0].tolist(),
+            'intercept':float(clf.intercept_[0]),'threshold':result['threshold'],
+            'train_rows':len(tr),'validation_rows':result['validation_rows'],'test_rows':result['test_rows']}
+
+
 def write_synth(df, result,path):
     with pd.ExcelWriter(path,engine='openpyxl') as w:
         df.to_excel(w,sheet_name='SYNTHETIC accounts',index=False)
@@ -215,6 +227,7 @@ def run(source=DATA,out=OUT):
     mean=reps.groupby('variant')[['f1','precision','recall','accuracy','roc_auc','average_precision','flag_rate']].mean()
     synth=generate_synthetic();result=synthetic_benchmark(synth)
     write_synth(synth,result,out/'GenForage_SYNTHETIC_Practice.xlsx')
+    (out/'synthetic_model.json').write_text(json.dumps(export_synthetic_model(synth,result),indent=2),encoding='utf-8')
     reps.to_csv(out/'augmentation_repeats.csv',index=False);folds.to_csv(out/'augmentation_folds.csv',index=False)
     audit.to_csv(out/'cleaning_audit.csv',index=False)
     summary={'source_sha256':before,'source_rows':len(raw),'source_positives':int(raw[TARGET].sum()),

@@ -1,6 +1,6 @@
 # Updated predictive model plan | GenForage v2
 
-Independent educational extension of the [Tata iQ GenAI Powered Data Analytics job simulation](https://www.theforage.com/simulations/tata/data-analytics-t3zr). The public course describes exploratory data quality, AI-assisted predictive analytics, business communication and responsible AI. The repository's original model-plan PDF confirms that the exercise allows GenAI-assisted model logic/pseudocode with the learner's own analysis, a model-choice justification and an evaluation strategy. This is an extension after completion, not a new official submission or a claim of independent authorship.
+Independent educational extension of the [Tata iQ GenAI Powered Data Analytics job simulation](https://www.theforage.com/simulations/tata/data-analytics-t3zr). The public course describes exploratory data quality, AI-assisted predictive analytics, business communication and responsible AI. The original model-plan PDF from the repository's Git history confirms that the exercise allows GenAI-assisted model logic/pseudocode with the learner's own analysis, a model-choice justification and an evaluation strategy. This is an extension after completion, not a new official submission or a claim of independent authorship.
 
 ## 1. Model logic
 

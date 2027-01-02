@@ -44,7 +44,7 @@ This result shows the model can learn a plausible *stipulated* relationship inst
 From the repository root:
 
 ```bash
-python -m pip install -r requirements-v2.txt
+python -m pip install -r requirements-ml.txt
 python -m genforage_v2.data_upgrade
 python -m unittest discover -s tests_v2 -p test_data_upgrade.py -v
 ```

@@ -1,28 +1,43 @@
-"""Local read-only evaluation dashboard with one fictional example."""
+"""Read-only research report and synthetic-only interactive learning lab."""
+import csv
 import json
 from pathlib import Path
-import joblib
-from flask import Flask,render_template
-from .model import ROOT
-from .predict import example_score,EXAMPLE
+from flask import Flask,render_template,request,abort,jsonify
+from .web_scoring import PRESETS,score_preset
 
-def create_app(report_dir=ROOT/'reports'/'v2'):
+ROOT=Path(__file__).resolve().parents[1]
+
+def create_app(report_dir=ROOT/'reports'/'v2',data_dir=ROOT/'reports'/'data_quality'):
     app=Flask(__name__)
-    report_dir=Path(report_dir)
+    report_dir,data_dir=Path(report_dir),Path(data_dir)
+    def read_json(path):return json.loads(path.read_text(encoding='utf-8'))
+    def context():
+        return dict(report=read_json(report_dir/'metrics.json'),data=read_json(data_dir/'data_upgrade_metrics.json'))
     @app.get('/')
     def index():
-        try:
-            report=json.loads((report_dir/'metrics.json').read_text(encoding='utf-8'))
-        except FileNotFoundError:
-            return 'Run python -m genforage_v2.train from the repository root first.',503
-        bundle_path=report_dir/'model.joblib'
-        example=None
-        if bundle_path.exists():
-            # Only use a model generated locally by the training command.
-            bundle=joblib.load(bundle_path)
-            if bundle['dataset_sha256']==report['dataset_sha256']:
-                example=example_score(bundle)
-        return render_template('report.html',report=report,example=example,inputs=EXAMPLE)
+        return render_template('report.html',**context())
+    @app.get('/predict')
+    def predict():
+        key=request.args.get('scenario','moderate')
+        if key not in PRESETS or set(request.args)-{'scenario'}:abort(400)
+        export=read_json(data_dir/'synthetic_model.json')
+        return render_template('predict.html',scenario=key,presets=PRESETS,example=score_preset(export,key),**context())
+    @app.get('/fairness')
+    def fairness():
+        with (report_dir/'subgroup_audit.csv').open(encoding='utf-8',newline='') as f: rows=list(csv.DictReader(f))
+        return render_template('fairness.html',rows=rows,**context())
+    @app.get('/api/health')
+    def health():
+        ctx=context(); artifact=read_json(data_dir/'synthetic_model.json')
+        if artifact.get('origin')!='SYNTHETIC_SIMULATION_ONLY':abort(503)
+        return jsonify(status='ok',version='consolidated-v2',mode='synthetic-learning-only',
+                       original_rows=ctx['report']['data_quality']['rows'],synthetic_rows=ctx['data']['synthetic_rows'])
+    @app.after_request
+    def secure(response):
+        response.headers['X-Content-Type-Options']='nosniff'
+        response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
+        response.headers['Content-Security-Policy']="default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        return response
     return app
 
 if __name__=='__main__':create_app().run(host='127.0.0.1',port=5000,debug=False)

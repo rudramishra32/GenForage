@@ -4,7 +4,7 @@
 
 The original F1 experiment was rerun unchanged on the 500-row source workbook (Python 3.12, scikit-learn 1.8.0). It reproduced F1 0.2821, precision 16.67%, recall 91.67%, ROC-AUC 0.5040, and the original confusion matrix (TP 11, FP 55, FN 1, TN 8). Of 66 flagged customers, only 11 were delinquent. Predicting all 75 as delinquent gives F1 0.2759, so the apparent improvement is just 0.0062. Predicting all as non-delinquent gives 84% accuracy but zero positive recall.
 
-The distinct old dashboard training script could not run in this environment because pandas 2.2 rejects the string dtype selector in its data cleaning code. Its historical F1 0.2174 (100-row test) is preserved as reported, not claimed as independently reproduced. Old code and original reports are retained for traceability.
+The distinct old dashboard training script could not run in this environment because pandas 2.2 rejects the string dtype selector in its data cleaning code. Its historical F1 0.2174 (100-row test) is preserved as reported, not claimed as independently reproduced. Old code and reports are available only in Git history for traceability; they are not active implementations.
 
 ## Main problems found
 
