@@ -1,0 +1,145 @@
+{
+  "dataset_sha256": "4852790209f6f3c215104e9a5bb685de59a07b5d62430ea35388c49576d32027",
+  "algorithm": "Logistic Regression",
+  "data_quality": {
+    "rows": 500,
+    "columns": 19,
+    "positive": 80,
+    "negative": 420,
+    "duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "history_disagreements": 428,
+    "over_limit_utilization": 4,
+    "missing_income": 39,
+    "missing_credit_score": 2,
+    "missing_loan_balance": 29,
+    "rows_with_core_missing": 64
+  },
+  "versions": {
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5"
+  },
+  "nested_cv_mean": {
+    "f1": 0.26908998090192665,
+    "precision": 0.15686270944041347,
+    "recall": 0.9458333333333333,
+    "accuracy": 0.17800000000000002,
+    "roc_auc": 0.48891865079365077,
+    "average_precision": 0.1678288019321382,
+    "brier": 0.19192477467231397,
+    "flag_rate": 0.9646666666666667
+  },
+  "nested_cv_repeat_ranges": {
+    "f1": [
+      0.26475849731663686,
+      0.2727272727272727
+    ],
+    "precision": [
+      0.1544885177453027,
+      0.15853658536585366
+    ],
+    "recall": [
+      0.925,
+      0.975
+    ],
+    "accuracy": [
+      0.168,
+      0.188
+    ],
+    "roc_auc": [
+      0.4748511904761905,
+      0.5012797619047619
+    ],
+    "average_precision": [
+      0.15694247191893101,
+      0.18442234770227156
+    ],
+    "brier": [
+      0.16020181076968382,
+      0.2077886384837636
+    ],
+    "flag_rate": [
+      0.952,
+      0.984
+    ]
+  },
+  "outer_fold_mean_ranking": {
+    "roc_auc": 0.48055555555555557,
+    "average_precision": 0.1931685735897248
+  },
+  "all_positive_baseline": {
+    "n": 500,
+    "positives": 80,
+    "precision": 0.16,
+    "recall": 1.0,
+    "f1": 0.27586206896551724,
+    "accuracy": 0.16,
+    "roc_auc": 0.5,
+    "average_precision": 0.16,
+    "brier": 0.84,
+    "tn": 0,
+    "fp": 420,
+    "fn": 0,
+    "tp": 80,
+    "flag_rate": 1.0
+  },
+  "all_negative_baseline": {
+    "n": 500,
+    "positives": 80,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.84,
+    "roc_auc": 0.5,
+    "average_precision": 0.16,
+    "brier": 0.16,
+    "tn": 420,
+    "fp": 0,
+    "fn": 80,
+    "tp": 0,
+    "flag_rate": 0.0
+  },
+  "constant_prevalence_brier": 0.1344,
+  "historical_replay_75": {
+    "n": 75,
+    "positives": 12,
+    "precision": 0.16,
+    "recall": 1.0,
+    "f1": 0.27586206896551724,
+    "accuracy": 0.16,
+    "roc_auc": 0.4444444444444444,
+    "average_precision": 0.2340147127478927,
+    "brier": 0.2548702211809823,
+    "tn": 0,
+    "fp": 63,
+    "fn": 0,
+    "tp": 12,
+    "flag_rate": 1.0
+  },
+  "historical_replay_settings": {
+    "feature_set": "engineered",
+    "C": 10.0,
+    "class_weight": "balanced",
+    "inner_average_precision": 0.1976782338706704,
+    "threshold": 0.05389359270997409,
+    "precision": 0.1607565011820331,
+    "recall": 1.0,
+    "f1": 0.2769857433808554,
+    "constraints_met": false
+  },
+  "final_settings": {
+    "feature_set": "core",
+    "C": 10.0,
+    "class_weight": null,
+    "inner_average_precision": 0.21096493710531394,
+    "threshold": 0.06405373235098942,
+    "precision": 0.16129032258064516,
+    "recall": 1.0,
+    "f1": 0.27777777777777773,
+    "constraints_met": false
+  },
+  "final_training_n": 500,
+  "caution": "Retrospective reuse of the same workbook; no independent test set or prediction-time timestamps. Educational only."
+}

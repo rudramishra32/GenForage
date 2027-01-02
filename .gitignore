@@ -37,3 +37,5 @@ flask_output.log
 
 # Archives
 project_archive/
+# V2 fitted artifact: regenerate locally; only trust artifacts you generated.
+reports/v2/model.joblib

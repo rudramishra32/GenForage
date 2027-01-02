@@ -1,100 +1,47 @@
-# GenForage | Customer Delinquency Prediction
+# GenForage | Explainable Delinquency Prediction
 
-**Flagship AI/ML portfolio project · Explainable binary classification · Research prototype**
+**Logistic Regression only · Research prototype · Tata iQ Forage-inspired independent extension**
 
-GenForage investigates whether customer-account information can identify delinquency risk. It demonstrates an end-to-end machine learning workflow using Logistic Regression, from data quality and feature preparation to evaluation, fairness auditing and a Flask interface.
+GenForage investigates whether a supplied Excel workbook contains enough information to predict customer delinquency. The redesigned v2 workflow emphasizes reproducibility, data quality, explainability and honest validation rather than maximizing a score at any cost.
 
-> **Educational prototype only.** The available data and model performance do not support real lending, collections or other customer decisions.
+> Educational use only. The current dataset and model do not support real lending, collections, customer targeting or other financial decisions. This project is not an official Tata production service.
 
-## Project work demonstrated
+## Results
 
-| Area | Repository evidence |
-|---|---|
-| Data analysis | [Data quality report](code_and_models/candidate_model_audit/delinquency_model_project/reports/data_quality_report.md): missing values, duplicates, unusual values and payment-history inconsistencies |
-| Model development | [F1 pipeline](code_and_models/lr_f1_pipeline.py): feature engineering, train-only preprocessing, class-balanced Logistic Regression and validation threshold selection |
-| Model comparison | [Training experiments](code_and_models/candidate_model_audit/delinquency_model_project/train.py): default features, payment-history variants and complete-case comparison |
-| Responsible evaluation | [Evaluation report](code_and_models/candidate_model_audit/delinquency_model_project/reports/model_evaluation_report.md) and [fairness report](code_and_models/candidate_model_audit/delinquency_model_project/reports/fairness_report.md) |
-| Application | [Flask dashboard](code_and_models/candidate_model_audit/delinquency_model_project/app.py): risk estimate, key drivers and fairness page |
-| Testing | [Test suite](code_and_models/candidate_model_audit/delinquency_model_project/tests/test_main.py) and [standalone runner](code_and_models/candidate_model_audit/delinquency_model_project/run_tests.py) |
+| Evaluation | F1 | Precision | Recall | ROC-AUC |
+|---|---:|---:|---:|---:|
+| Original v1, reproduced (75 test records) | 0.2821 | 0.1667 | 0.9167 | 0.5040 |
+| v2, same historical 75-record split | 0.2759 | 0.1600 | 1.0000 | 0.4444 |
+| **v2, three repeated nested CV runs (mean)** | **0.2691** | **0.1569** | **0.9458** | **0.4889** |
+| Always predict delinquent (baseline) | 0.2759 | 0.1600 | 1.0000 | 0.5000 |
 
-Portfolio project maintained by **Rudra Mishra**. The table describes the implemented project scope, not a claim that every component was authored independently.
+The v2 ranking assessment is close to chance; its score threshold flags approximately 96.5% of customers. It does not reliably beat the baseline, and the target precision/recall criteria were not met. The historical split was already used in v1. Both evaluations reuse the same workbook and neither is independent external validation. See [metrics](reports/v2/metrics.json) and [evaluation workbook](reports/v2/GenForage_Evaluation.xlsx).
 
-## Dataset & pipeline
+## Workflow
 
-- 500 account records; 80 delinquent (16%) and 420 non-delinquent.
-- Binary target: `Delinquent_Account`. Customer identifiers are not predictive inputs.
-- Split by target class before fitting preprocessing.
-- In the F1 experiment, fit outlier caps, median/mode imputation, scaling and categorical encoding on training data; apply the same transformations to validation and test data.
-- Engineer payment-history features, train class-balanced Logistic Regression, choose the F1-maximizing decision threshold on validation data and score on held-out test data.
-- The separate dashboard experiment excludes payment-history inputs from its default model because their consistency and timing are uncertain. Its training script compares alternative feature sets and selects hyperparameters using cross-validation.
+1. Validate the original Excel file: 500 accounts, 80 positive, 64 rows missing core fields and 428 payment-history inconsistencies.
+2. Exclude customer identifiers, inconsistent history and demographic/proxy fields from the model. Keep demographic fields only for a descriptive subgroup audit.
+3. Fit median imputation, scaling and **Logistic Regression**, comparing only its settings and two transparent financial feature sets within four-fold inner validation.
+4. Choose a threshold using inner out-of-fold scores, evaluate on five outer folds, and repeat with three fixed seeds. No outer labels enter tuning.
+5. Report precision, recall, F1, ROC-AUC, average precision, confusion matrices, subgroup error rates and limitations. A local dashboard displays results and one fictional example.
 
-## Results: two distinct experiments
-
-These are **reported results**, not a new benchmark run. Both experiments use the same source dataset but different splits, preprocessing and feature configurations; their test sets and scores must not be combined or treated as independent external validation.
-
-| Metric | Experiment A: F1 pipeline | Experiment B: Geldium dashboard default model |
-|---|---:|---:|
-| Train / validation / test | Approx. 70 / 15 / 15% | 60 / 20 / 20% |
-| Held-out test records | 75 (12 positive) | 100 (16 positive) |
-| Validation-selected threshold | 0.2400 | 0.3425 |
-| F1 | **0.2821** | **0.2174** |
-| Precision | 16.67% | 13.16% |
-| Recall | 91.67% | 62.50% |
-| Accuracy | 25.33% | 28.00% |
-| ROC-AUC | 0.5040 | 0.4338 |
-| Average precision (PR-AUC, as reported) | 0.2093 | 0.1556 |
-| All-positive F1 baseline | 0.2759 | 0.2759 |
-
-**Interpretation:** Experiment A exceeds the all-positive baseline by **0.0062 F1** (about 2.2% relative), a marginal gain, not evidence of a useful model. Experiment B is below the baseline by 0.0585 F1. Its validation threshold could not satisfy both the 70% recall and 30% precision targets, so it falls back to maximum F1. Its reported 95% bootstrap F1 interval is 0.1038–0.3333. ROC-AUC is near chance in A and below chance in B.
-
-## Limitations & next steps
-
-- Small, imbalanced dataset; weak discrimination and high false-positive rates.
-- Missed-payment totals disagree with monthly history in 428/500 rows. Experiment A includes payment-history features; their prediction-time availability is not established.
-- Some financial fields are missing; complete-case filtering removes 41 training rows in Experiment B.
-- The fairness report audits age, location, employment status and credit-card type. Most groups have fewer than 30 test records; estimates are uncertain, not proof of fairness or discrimination.
-- Next: obtain more representative, time-stamped data; validate feature availability; compare models on a common fixed split; evaluate calibration and external generalization before considering any real-world use.
-
-## Run locally
-
-From the repository root, install the Python dependencies:
-
-```bash
-python -m pip install -r code_and_models/candidate_model_audit/delinquency_model_project/requirements.txt
-```
-
-### Experiment A — F1 pipeline
-
-The script reads its spreadsheet from the current working directory. Copy the supplied workbook there before running:
-
-```bash
-python -c "import shutil; shutil.copyfile('data/Delinquency_prediction_dataset.xlsx', 'code_and_models/Delinquency_prediction_dataset.xlsx')"
-cd code_and_models
-python lr_f1_pipeline.py
-```
-
-### Experiment B — dashboard and tests
+## Run
 
 From the repository root:
 
 ```bash
-cd code_and_models/candidate_model_audit/delinquency_model_project
-python app.py
+python -m pip install -r requirements-v2.txt
+python -m genforage_v2.train
+python -m unittest discover -s tests_v2 -v
+python -m genforage_v2.predict
+python -m genforage_v2.app
 ```
 
-Open <http://127.0.0.1:5000/>. The app loads the existing model bundle. The workbook for training is already present in the parent directory. Bootstrap assets use a CDN.
+Open http://127.0.0.1:5000/ for the read-only evaluation dashboard. The fitted artifact is generated locally, not committed. Only load model bundles you trained and trust.
 
-To retrain and run checks from the dashboard directory:
+- [Model audit and mistakes](reports/v2/technical_review.md)
+- [Forage-aligned updated model plan](reports/v2/model_plan.md)
+- [Excel evaluation and future data template](reports/v2/GenForage_Evaluation.xlsx)
+- [Historical v1 README and experiments](docs/legacy_readme_v1.md)
 
-```bash
-python train.py
-python -m pytest tests -q
-```
-
-Alternatively, run `python run_tests.py`. Coverage includes schema/stratified splits, metrics and baselines, prediction input validation, missing/unseen categories, model save/reload, reproducibility, threshold selection and subgroup auditing. Tests are included; this documentation review did not execute them.
-
-## Tech stack
-
-Python · pandas · NumPy · scikit-learn · Flask · joblib · Excel · pytest
-
-[Detailed dashboard documentation](code_and_models/candidate_model_audit/delinquency_model_project/README.md)
+Portfolio project maintained by Rudra Mishra. v2 was rebuilt with AI assistance and should be independently studied and understood before discussing it in interviews. The original workbook and historical model reports remain unchanged.
