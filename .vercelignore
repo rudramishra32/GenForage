@@ -4,3 +4,32 @@ reports/**/*.joblib
 reports/**/*.md
 tests_v2/
 .git/
+
+# Local-only secrets and development artifacts must not enter a deployment.
+.env
+.env.*
+.flaskenv
+.vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+.npmrc
+.venv/
+venv/
+env/
+ENV/
+**/__pycache__/
+*.py[cod]
+*.log
+.github/
+# Training belongs in the repository/local CLI, not the web function.
+requirements-ml.txt
+genforage_v2/train.py
+genforage_v2/evaluate.py
+genforage_v2/model.py
+genforage_v2/predict.py
+genforage_v2/data_upgrade.py

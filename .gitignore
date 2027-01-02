@@ -7,6 +7,17 @@ __pycache__/
 
 # Virtual environments
 .env
+.env.*
+.flaskenv
+.vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+.npmrc
 .venv
 env/
 venv/

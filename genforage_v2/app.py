@@ -1,9 +1,11 @@
 """Read-only research report and synthetic-only interactive learning lab."""
 import csv
 import json
+import os
 from pathlib import Path
 from flask import Flask,render_template,request,abort,jsonify
 from .web_scoring import PRESETS,score_preset
+from .request_guard import RequestBudget,client_ip
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -17,6 +19,32 @@ CONTENT_SECURITY_POLICY=(
 
 def create_app(report_dir=ROOT/'reports'/'v2',data_dir=ROOT/'reports'/'data_quality'):
     app=Flask(__name__)
+    # WSGI entry points must remain safe even if FLASK_DEBUG is set by mistake.
+    app.config.update(DEBUG=False, TESTING=False, PROPAGATE_EXCEPTIONS=False,
+                      TRAP_HTTP_EXCEPTIONS=False, MAX_CONTENT_LENGTH=1024)
+    budget=RequestBudget()
+    on_vercel=os.environ.get('VERCEL')=='1'
+
+    @app.before_request
+    def protect_public_routes():
+        # The application accepts only links and one preset selector, never a
+        # request body or customer-provided profile. Cap before parsing args.
+        if request.method in ('GET', 'HEAD') and request.endpoint in {
+            'index','predict','fairness','health'
+        }:
+            if request.content_length and request.content_length > 1024:
+                abort(413)
+            if request.content_length or request.headers.get('Transfer-Encoding'):
+                abort(400)
+            if len(request.query_string)>2048:
+                abort(414)
+            retry=budget.retry_after(client_ip(on_vercel))
+            if retry is not None:
+                response=jsonify(error='Too many requests; please try again shortly.')
+                response.status_code=429
+                response.headers['Retry-After']=str(retry)
+                response.headers['Cache-Control']='no-store'
+                return response
     report_dir,data_dir=Path(report_dir),Path(data_dir)
     def read_json(path):return json.loads(path.read_text(encoding='utf-8'))
     def context():
