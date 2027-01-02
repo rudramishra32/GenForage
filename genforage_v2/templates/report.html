@@ -1,9 +1,52 @@
-{% extends "base.html" %}{% block title %}GenForage · Delinquency prediction research{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}Geldium | Customer Delinquency Prediction{% endblock %}
+{% block content %}
 {% set original=report.nested_cv_mean %}{% set aug=data.original_workbook_retrospective_augmentation_mean.synthetic_minority_train_only %}{% set synthetic=data.synthetic_benchmark.test %}
-<div class="hero"><div><p class="eyebrow">Explainable machine learning · Logistic Regression only</p><h1>Learn to predict delinquency. Know when not to trust the score.</h1><p>One reproducible project: audit the original 500-account workbook, test data augmentation on original held-out records, then explore a completely separate 5,000-account synthetic experiment.</p><div class="actions"><a class="button" href="{{url_for('predict')}}">Try the synthetic lab</a><a class="button secondary" href="#results">Explore the results</a></div></div><aside class="card hero-card"><p class="eyebrow">Two datasets · never combine metrics</p><span class="chip">Original workbook · 500 records</span><strong>{{'%.4f'|format(aug.f1)}}</strong><p>Original-data F1 with training-only synthetic augmentation. Below baseline {{'%.4f'|format(report.all_positive_baseline.f1)}}.</p><hr><span class="chip">Simulated practice · 5,000 generated accounts</span><strong>{{'%.4f'|format(synthetic.f1)}}</strong><p>Synthetic-data test F1 only. Not evidence of real-world performance.</p></aside></div>
-<section class="notice"><strong>NOT VALIDATED FOR CUSTOMER DECISIONS</strong><p>The source lacks observation and outcome dates and contains inconsistent payment counts. Synthetic labels were generated from assumed relationships. This site does not accept real customer details or provide financial recommendations.</p></section>
-<section id="journey"><p class="eyebrow">The engineering workflow</p><h2>From an Excel workbook to a reproducible audit</h2><div class="grid"><div class="card"><span class="eyebrow">01 · Data quality</span><h3>Validate</h3><p>{{report.data_quality.rows}} original records, {{report.data_quality.positive}} positives, {{report.data_quality.history_disagreements}} payment-history mismatches and {{report.data_quality.rows_with_core_missing}} incomplete financial rows.</p></div><div class="card"><span class="eyebrow">02 · Model</span><h3>Fit Logistic Regression</h3><p>Training-only imputation, scaling, regularization, class weighting and explicit cutoff selection. No other classifier.</p></div><div class="card"><span class="eyebrow">03 · Evaluation</span><h3>Separate test folds</h3><p>Repeated nested validation; train-only generated replicas never enter original validation or test folds.</p></div><div class="card"><span class="eyebrow">04 · Responsible AI</span><h3>Report limitations</h3><p>Benchmark against simple baselines, audit descriptive subgroup errors and avoid operational recommendations.</p></div></div></section>
-<section id="results"><p class="eyebrow">Original workbook</p><h2>Evaluation on original data</h2><div class="grid"><div class="card metric">Repeated tuned LR F1<strong>{{'%.4f'|format(original.f1)}}</strong><small>Retrospective nested CV</small></div><div class="card metric">Augmentation F1<strong>{{'%.4f'|format(aug.f1)}}</strong><small>Fixed LR comparison, original test folds</small></div><div class="card metric">All-positive baseline<strong>{{'%.4f'|format(report.all_positive_baseline.f1)}}</strong><small>Flags every account</small></div></div><div class="wrap"><table><thead><tr><th>Data handling</th><th>F1</th><th>Precision</th><th>Recall</th><th>ROC-AUC</th></tr></thead><tbody>{% for key,label in [('unweighted','Unweighted'),('class_weight_balanced','Class-weighted'),('synthetic_minority_train_only','Training-only augmentation')] %}{% set m=data.original_workbook_retrospective_augmentation_mean[key] %}<tr><td>{{label}}</td><td>{{'%.4f'|format(m.f1)}}</td><td>{{'%.1f'|format(m.precision*100)}}%</td><td>{{'%.1f'|format(m.recall*100)}}%</td><td>{{'%.4f'|format(m.roc_auc)}}</td></tr>{% endfor %}</tbody></table></div><p>None beats the original all-positive baseline. The original workbook remains unchanged. These repeated results are not an independent future test.</p></section>
-<section><p class="eyebrow">Separate synthetic experiment</p><h2>Practice benchmark with generated accounts</h2><div class="grid"><div class="card metric">F1<strong>{{'%.4f'|format(synthetic.f1)}}</strong><small>1,000 generated test rows</small></div><div class="card metric">ROC-AUC<strong>{{'%.4f'|format(synthetic.roc_auc)}}</strong><small>Ranking with stipulated signal</small></div><div class="card metric">Precision / recall<strong>{{'%.1f'|format(synthetic.precision*100)}}% / {{'%.1f'|format(synthetic.recall*100)}}%</strong><small>Generated labels only</small></div><div class="card metric">Baseline F1<strong>{{'%.4f'|format(data.synthetic_benchmark.all_positive_baseline.f1)}}</strong><small>Same synthetic test set</small></div></div><p>3,000 synthetic training rows, 1,000 validation rows and 1,000 test rows. This experiment checks whether the model learns assumptions in a simulation, not actual customer risk.</p><div class="actions"><a class="button" href="{{url_for('predict')}}">Explore fictional scenarios</a><a class="button secondary" href="{{url_for('fairness')}}">Read subgroup audit</a></div></section>
-<section><h2>Project evidence</h2><div class="actions"><a class="button secondary" href="https://github.com/rudramishra32/GenForage/blob/main/reports/v2/model_plan.md">Model plan</a><a class="button secondary" href="https://github.com/rudramishra32/GenForage/blob/main/reports/data_quality/README.md">Data experiment</a><a class="button secondary" href="https://github.com/rudramishra32/GenForage/blob/main/reports/v2/GenForage_Evaluation.xlsx">Excel audit</a></div><p>Next step: obtain consistent, permissioned observations and genuinely new later outcomes before considering any prediction use.</p></section>
+<header class="hero">
+  <div>
+    <span class="tag"><i></i>Tata GenAI-powered data analytics · Forage</span>
+    <h1>Spot delinquency risk early, and know when not to trust the score.</h1>
+    <p class="lede">Geldium is a Logistic Regression research prototype that audits 500 original customer records, explores 5,000 synthetic examples, and reports its limits openly.</p>
+    <div class="cta"><a class="btn" href="{{url_for('predict')}}">Try the dashboard</a><a class="btn ghost" href="#results">See the results</a></div>
+  </div>
+  <aside class="glass lens" aria-label="Synthetic test set confusion matrix">
+    <h2>What happened on {{'{:,}'.format(synthetic.n)}} simulated test customers</h2>
+    <p class="sub">{{synthetic.positives}} had simulated delinquency labels · synthetic data only</p>
+    <div class="grid">
+      <div class="cell hit"><b>{{synthetic.tp}}</b><span>Delinquent and flagged</span></div>
+      <div class="cell"><b>{{synthetic.fn}}</b><span>Delinquent but missed</span></div>
+      <div class="cell"><b>{{synthetic.fp}}</b><span>On time but flagged</span></div>
+      <div class="cell"><b>{{synthetic.tn}}</b><span>On time and cleared</span></div>
+    </div>
+    <p class="note">The model learned the assumed patterns in synthetic data. This is not evidence of real-world predictive performance.</p>
+  </aside>
+</header>
+<section id="journey">
+  <h2 class="title">From a raw spreadsheet to a working review tool</h2>
+  <p class="intro">Four stages, each one checked before the next began.</p>
+  <ol class="steps">
+    <li class="glass"><h3>Review the data</h3><p>Checked {{report.data_quality.rows}} original records for missing values and {{report.data_quality.history_disagreements}} payment-history mismatches.</p></li>
+    <li class="glass"><h3>Build the model</h3><p>One Logistic Regression workflow with train-only preprocessing, nested validation and clearly labeled data augmentation.</p></li>
+    <li class="glass"><h3>Test and audit</h3><p>Compared test-fold results to simple baselines and assessed descriptive subgroup errors.</p></li>
+    <li class="glass"><h3>Make it usable</h3><p>A separate 5,000-account synthetic experiment and interactive dashboard for fictional scenarios only.</p></li>
+  </ol>
+</section>
+<section id="results">
+  <h2 class="title">The honest result: not ready for customer decisions</h2>
+  <p class="intro">Original and simulated data are evaluated separately. No claim of improved real-world performance.</p>
+  <p class="synthetic-label">Original workbook · 500 records</p>
+  <div class="finds">
+    <article class="glass find"><div class="n">{{'%.4f'|format(original.f1)}}<small>F1</small></div><h3>Repeated nested evaluation</h3><p>Original-data performance using tuned Logistic Regression.</p></article>
+    <article class="glass find"><div class="n">{{'%.4f'|format(aug.f1)}}<small>F1</small></div><h3>Training-only augmentation</h3><p>Original held-out records only; still below baseline {{'%.4f'|format(report.all_positive_baseline.f1)}}.</p></article>
+    <article class="glass find"><div class="n">{{'%.4f'|format(aug.roc_auc)}}<small>ROC-AUC</small></div><h3>Weak predictive signal</h3><p>Original-data ranking remains near chance. The old data is kept unchanged.</p></article>
+  </div>
+  <div class="metric-table"><div class="glass"><div class="table-scroll"><table><thead><tr><th>Original-data handling</th><th>F1</th><th>Precision</th><th>Recall</th><th>ROC-AUC</th></tr></thead><tbody>{% for key,label in [('unweighted','Unweighted'),('class_weight_balanced','Class-weighted'),('synthetic_minority_train_only','Training-only augmentation')] %}{% set m=data.original_workbook_retrospective_augmentation_mean[key] %}<tr><td>{{label}}</td><td>{{'%.4f'|format(m.f1)}}</td><td>{{'%.1f'|format(m.precision*100)}}%</td><td>{{'%.1f'|format(m.recall*100)}}%</td><td>{{'%.4f'|format(m.roc_auc)}}</td></tr>{% endfor %}</tbody></table></div></div></div>
+  <p class="synthetic-label">Separate synthetic experiment · 5,000 fictional accounts</p>
+  <div class="finds">
+    <article class="glass find"><div class="n">{{'%.4f'|format(synthetic.f1)}}<small>F1</small></div><h3>Synthetic test result</h3><p>1,000 generated test records; synthetic baseline {{'%.4f'|format(data.synthetic_benchmark.all_positive_baseline.f1)}}.</p></article>
+    <article class="glass find"><div class="n">{{'%.4f'|format(synthetic.roc_auc)}}<small>ROC-AUC</small></div><h3>Assumed risk signal</h3><p>3,000 generated training and 1,000 validation records. The assumed relationships are invented for learning.</p></article>
+    <article class="glass find"><div class="n">{{'%.1f'|format(synthetic.recall*100)}}%<small>recall</small></div><h3>Precision {{'%.1f'|format(synthetic.precision*100)}}%</h3><p>Simulated labels only; not a measure of real customer risk.</p></article>
+  </div>
+  <div class="glass caveat notice"><p><strong>NOT VALIDATED FOR CUSTOMER DECISIONS.</strong> The original payment counts conflict in {{report.data_quality.history_disagreements}} records. Synthetic outcomes reflect assumed patterns, not observed customers. Neither model is fit for real financial decisions.</p><a class="btn" href="{{url_for('predict')}}">Open dashboard</a></div>
+  <div class="project-links"><a href="{{url_for('fairness')}}">Fairness audit</a><a href="https://github.com/rudramishra32/GenForage/blob/main/reports/v2/model_plan.md">Model plan</a><a href="https://github.com/rudramishra32/GenForage/blob/main/reports/data_quality/README.md">Data experiment</a><a href="https://github.com/rudramishra32/GenForage/blob/main/reports/v2/GenForage_Evaluation.xlsx">Excel audit</a></div>
+</section>
 {% endblock %}

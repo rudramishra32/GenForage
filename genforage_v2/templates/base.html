@@ -1,1 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1627"><title>{% block title %}GenForage · Geldium research lab{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}"></head><body><a class="skip" href="#top">Skip to content</a><header><div class="bar"><a class="brand" href="{{url_for('index')}}"><span>G</span>GenForage</a><nav aria-label="Main navigation"><a href="{{url_for('index')}}#journey">Methodology</a><a href="{{url_for('index')}}#results">Results</a><a href="{{url_for('predict')}}" {% if request.endpoint=='predict' %}aria-current="page"{% endif %}>Synthetic lab</a><a href="{{url_for('fairness')}}" {% if request.endpoint=='fairness' %}aria-current="page"{% endif %}>Fairness</a><a href="https://github.com/rudramishra32/GenForage">GitHub ↗</a></nav></div></header><main id="top">{% block content %}{% endblock %}</main><footer>Independent educational project inspired by the Tata iQ Forage simulation. No real customer decisions, lending or collections. <a href="https://github.com/rudramishra32/GenForage">Source & reports</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071427">
+<title>{% block title %}Geldium | GenForage research lab{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}">
+</head>
+<body class="{{ 'landing' if request.endpoint == 'index' else 'workspace' }}">
+<a class="skip" href="#top">Skip to content</a>
+<div class="liquid" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<nav class="wrap" aria-label="Main navigation">
+  <div class="glass">
+    <a class="brand" href="{{url_for('index')}}#top"><span class="mark">G</span>Geldium</a>
+    <div class="links">
+      <a href="{{url_for('index')}}#journey">How it was built</a>
+      <a href="{{url_for('index')}}#results">Results</a>
+      <a class="btn" href="{{url_for('predict')}}">Open dashboard</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap {% block main_class %}{% endblock %}" id="top">{% block content %}{% endblock %}</main>
+<footer class="wrap">
+  For learning and demonstration only. Not for real credit decisions.<br>
+  <a href="{{url_for('fairness')}}">Fairness audit</a> · <a href="https://github.com/rudramishra32/GenForage">GitHub & reports</a>
+</footer>
+</body>
+</html>
