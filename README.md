@@ -41,4 +41,12 @@ python -m genforage_v2.app
 
 Visit http://127.0.0.1:5000/. The website itself requires only `requirements.txt` and the committed aggregate reports and safe synthetic parameter export; it does not train models on requests. The training commands generate local fitted and Excel artifacts. Earlier implementations are removed from the active source tree and remain only in Git history.
 
+## Security and privacy
+
+- Public dashboard: read-only aggregate reports and four fictional model presets. It does not accept customer data, train or deserialize model artifacts on requests, use accounts, or request camera, microphone, location, payment or USB access.
+- Flask applies a restrictive Content Security Policy (no JavaScript, outbound client requests, plug-ins or framing), clickjacking protection, cross-origin resource isolation, MIME-sniffing protection and referrer restrictions to responses, including errors. HTTPS and HSTS are supplied by the hosting platform.
+- The original educational workbook remains in the repository, unchanged; the deployment excludes it. Training data and fitted artifacts must never be copied into the public static directory. Use only authorized data, and never add credentials to the repository.
+- GitHub Actions checks known Python dependency vulnerabilities with pip-audit and scans Git history with redacted Gitleaks output on main/review pushes, pull requests and a weekly schedule. The tests verify headers, error responses, fixed presets and denied access to the raw workbook. These checks reduce risk but are not a security certification.
+- Report a suspected vulnerability privately to the repository owner; do not publish secrets, exploit details or customer data.
+
 Portfolio project maintained by Rudra Mishra. AI assistance was used for the rebuild; study and explain the workflow independently before interviews.

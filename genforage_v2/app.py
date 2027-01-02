@@ -7,6 +7,14 @@ from .web_scoring import PRESETS,score_preset
 
 ROOT=Path(__file__).resolve().parents[1]
 
+# The interface is fully server-rendered; only same-origin CSS, fonts and
+# form submissions are needed. No scripts, plugins, frames or network APIs.
+CONTENT_SECURITY_POLICY=(
+    "default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; "
+    "img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; "
+    "base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+)
+
 def create_app(report_dir=ROOT/'reports'/'v2',data_dir=ROOT/'reports'/'data_quality'):
     app=Flask(__name__)
     report_dir,data_dir=Path(report_dir),Path(data_dir)
@@ -19,7 +27,7 @@ def create_app(report_dir=ROOT/'reports'/'v2',data_dir=ROOT/'reports'/'data_qual
     @app.get('/predict')
     def predict():
         key=request.args.get('scenario','moderate')
-        if key not in PRESETS or set(request.args)-{'scenario'}:abort(400)
+        if key not in PRESETS or set(request.args)-{'scenario'} or len(request.args.getlist('scenario'))>1:abort(400)
         export=read_json(data_dir/'synthetic_model.json')
         return render_template('predict.html',scenario=key,presets=PRESETS,example=score_preset(export,key),**context())
     @app.get('/fairness')
@@ -36,7 +44,10 @@ def create_app(report_dir=ROOT/'reports'/'v2',data_dir=ROOT/'reports'/'data_qual
     def secure(response):
         response.headers['X-Content-Type-Options']='nosniff'
         response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
-        response.headers['Content-Security-Policy']="default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        response.headers['Content-Security-Policy']=CONTENT_SECURITY_POLICY
+        response.headers['X-Frame-Options']='DENY'
+        response.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+        response.headers['Cross-Origin-Resource-Policy']='same-origin'
         return response
     return app
 

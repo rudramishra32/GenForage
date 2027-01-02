@@ -21,6 +21,7 @@ class DashboardTests(unittest.TestCase):
             r=self.client.get('/predict',query_string={'scenario':key})
             self.assertEqual(r.status_code,200);self.assertIn(preset['label'].encode(),r.data)
         self.assertEqual(self.client.get('/predict?scenario=bad').status_code,400)
+        self.assertEqual(self.client.get('/predict?scenario=moderate&scenario=moderate').status_code,400)
         self.assertEqual(self.client.get('/predict?scenario=moderate&Income=10000').status_code,400)
         self.assertEqual(self.client.post('/predict',data={'Income':5}).status_code,405)
     def test_fairness_and_health(self):
